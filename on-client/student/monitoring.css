@@ -1,0 +1,84 @@
+/* 학생 renderStatus 관제 대시보드 전용 다크 팔레트. 상태 의미 색은 밝은 대비로 고정한다. */
+.student-control-dashboard {
+  --monitor-bg: #111923;
+  --monitor-surface: #192532;
+  --monitor-raised: #223243;
+  --monitor-border: #42566b;
+  --monitor-text: #f1f5f9;
+  --monitor-muted: #c2ceda;
+  --monitor-ok: #65e6ad;
+  --monitor-ok-bg: #153a31;
+  --monitor-warn: #ffdb70;
+  --monitor-warn-bg: #453719;
+  --monitor-unknown: #d7e0e8;
+  --monitor-unknown-bg: #344252;
+  color: var(--monitor-text);
+  background: var(--monitor-bg);
+  border: 1px solid var(--monitor-border);
+  border-radius: 12px;
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+}
+.student-control-dashboard * { box-sizing: border-box; }
+.student-control-dashboard h3, .student-control-dashboard h4 { color: var(--monitor-text); margin: 0; }
+.student-control-dashboard p { margin: 0; }
+.student-control-dashboard .monitor-muted { color: var(--monitor-muted); }
+.monitor-dashboard-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.monitor-dashboard-head p { color: var(--monitor-muted); font-size: .9rem; }
+.monitor-refresh {
+  appearance: none; border: 1px solid #8fb8ff; border-radius: 8px; padding: 9px 14px;
+  color: #fff; background: #244f89; font: inherit; font-weight: 650; cursor: pointer;
+}
+.monitor-refresh:hover:not(:disabled) { background: #3063a7; }
+.monitor-refresh:disabled { opacity: .7; cursor: progress; }
+.monitor-refresh:focus-visible, .student-control-dashboard button:focus-visible,
+.student-control-dashboard summary:focus-visible, .student-control-dashboard a:focus-visible {
+  outline: 3px solid #ffe066; outline-offset: 3px;
+}
+.monitor-status-note { color: var(--monitor-muted); font-size: .9rem; }
+.monitor-status-note[data-state="error"] { color: #ffb4ab; }
+.monitor-status-note[data-state="warning"] { color: var(--monitor-warn); }
+.monitor-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.monitor-kpi { min-width: 0; padding: 13px; border: 1px solid var(--monitor-border); border-radius: 10px; background: var(--monitor-surface); }
+.monitor-kpi-label { color: var(--monitor-muted); font-size: .85rem; }
+.monitor-kpi-value { margin-top: 6px !important; font-size: 1.3rem; font-weight: 750; overflow-wrap: anywhere; }
+.monitor-kpi[data-state="normal"] .monitor-kpi-value { color: var(--monitor-ok); }
+.monitor-kpi[data-state="warning"] .monitor-kpi-value { color: var(--monitor-warn); }
+.monitor-kpi[data-state="unknown"] .monitor-kpi-value { color: var(--monitor-unknown); }
+.monitor-panels { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 12px; }
+.monitor-panel { min-width: 0; padding: 14px; border: 1px solid var(--monitor-border); border-radius: 10px; background: var(--monitor-surface); }
+.monitor-panel > h4 { margin-bottom: 10px; }
+.monitor-chart { width: 100%; min-height: 150px; display: block; overflow: visible; }
+.monitor-chart text { fill: var(--monitor-text); font: 12px system-ui, sans-serif; }
+.monitor-chart .chart-grid { stroke: #52677c; stroke-width: 1; }
+.monitor-chart .chart-line { fill: none; stroke: #8bb8ff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.monitor-chart .chart-point { fill: #ffdb70; stroke: #111923; stroke-width: 2; }
+.monitor-chart-caption { color: var(--monitor-muted); font-size: .82rem; margin-top: 6px !important; }
+.monitor-record-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.monitor-record-summary > div { padding: 9px; border-radius: 8px; background: var(--monitor-raised); }
+.monitor-record-summary dt { color: var(--monitor-muted); font-size: .82rem; }
+.monitor-record-summary dd { margin: 3px 0 0; font-size: 1.05rem; font-weight: 700; overflow-wrap: anywhere; }
+.monitor-timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.monitor-timeline li { border-left: 3px solid #8bb8ff; padding: 8px 10px; background: var(--monitor-surface); border-radius: 0 8px 8px 0; }
+.monitor-timeline li[data-state="normal"] { border-left-color: var(--monitor-ok); }
+.monitor-timeline li[data-state="warning"] { border-left-color: var(--monitor-warn); }
+.monitor-timeline li[data-state="unknown"] { border-left-color: #b7c3cf; }
+.monitor-timeline time { display: block; color: var(--monitor-muted); font-size: .82rem; }
+.monitor-timeline p { margin-top: 3px; overflow-wrap: anywhere; }
+.monitor-alert-list { margin: 8px 0 0; padding-left: 20px; }
+.monitor-alert-list li { padding: 5px 0; border-bottom: 1px solid var(--monitor-border); overflow-wrap: anywhere; }
+.monitor-alert-list li:last-child { border-bottom: 0; }
+.monitor-scope-note { color: var(--monitor-muted); font-size: .82rem; }
+@media (max-width: 760px) {
+  .monitor-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .monitor-panels { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .student-control-dashboard { padding: 11px; }
+  .monitor-kpi { padding: 10px; }
+  .monitor-kpi-value { font-size: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .student-control-dashboard *, .student-control-dashboard *::before, .student-control-dashboard *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
