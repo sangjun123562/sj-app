@@ -1,0 +1,10 @@
+{
+  "schema": "alekov.student-appearance.v1",
+  "appName": "케셰브 로컬 관제",
+  "dashboardPreset": "student-first",
+  "palette": {
+    "accent": "#1d4ed8",
+    "background": "#e9eef5",
+    "surface": "#f8fafc"
+  }
+}
